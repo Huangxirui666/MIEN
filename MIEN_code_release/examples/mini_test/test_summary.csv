@@ -1,0 +1,10 @@
+Metric,Value
+Samples,30
+Positive,10
+Negative,20
+Threshold,0.500000
+Accuracy,0.866667
+AUC,0.965000
+AUPR,0.948485
+Mean score positive,0.839953
+Mean score negative,0.115353
