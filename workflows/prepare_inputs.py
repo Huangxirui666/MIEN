@@ -30,7 +30,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', type=Path, default=Path('work/inputs'))
     parser.add_argument('--out-dir', type=Path, default=Path('work/prepared'))
-    parser.add_argument('--test-only', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--test-only', action='store_true', help='Prepare test inputs only (default)')
+    mode.add_argument('--all-events', action='store_true', help='Require a separate local library of all screened structures')
     args = parser.parse_args()
     root = args.inputs.resolve()
     args.out_dir.mkdir(exist_ok=True, parents=True)
@@ -49,7 +51,7 @@ def main():
         for k in ('entry_id', 'homology_cluster', 'split'):
             if event[k] != splits[eid][k]:
                 raise ValueError(f'{eid}: incorrect {k}')
-    if args.test_only:
+    if not args.all_events:
         bind([r for r in events.values() if r['split'] == 'test'], root, args.out_dir / 'test_events.csv')
     else:
         bind(list(screened.values()), root, args.out_dir / 'screened.csv')

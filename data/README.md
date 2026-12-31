@@ -1,5 +1,10 @@
 # Data and Benchmark Tables
 
+Full partition assignments are included for all 7,801 events. Only the 780
+test events have processed structures in `MIEN-test.zip`. Manifest paths for
+training, validation and discarded duplicates describe the expected local
+layout, not additional release downloads.
+
 `data/benchmark/` contains the final paper-level tables. `data/model_manifests/`
 contains the compact split and training manifests. Large graph, pocket, and raw
 structure caches are intentionally excluded.

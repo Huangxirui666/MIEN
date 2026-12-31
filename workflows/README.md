@@ -1,32 +1,22 @@
 # Reproduction inputs
 
 The source tree includes checkpoints, the 6F8N example, exact event assignments,
-all manuscript CSV tables, and scripts. Two large data assets are separate from
-the Git tree. Do not extract either ZIP into the package source directory.
+manuscript tables and scripts. Only the test coordinates are distributed separately.
 
 | File | Contents | Required for |
 | --- | --- | --- |
 | `MIEN-test.zip` | 780 test structures, 780 Vina and 772 Vina-Carb pools | scoring the original coordinates |
-| `MIEN-training.zip` | 9,940 other screened structures, including duplicates excluded from training | training and split reconstruction, together with the test asset |
 
-Run from the repository root. Put downloaded assets under `work/assets/`.
+Run from the repository root. Place `MIEN-test.zip` under `work/assets/`.
 
 ```bash
 mkdir -p work/inputs
 sha256sum -c workflows/test.sha256
 unzip -q work/assets/MIEN-test.zip -d work/inputs
-python workflows/prepare_inputs.py --test-only
-```
-
-For training or split reconstruction also run:
-
-```bash
-sha256sum -c workflows/training.sha256
-unzip -q work/assets/MIEN-training.zip -d work/inputs
 python workflows/prepare_inputs.py
 ```
 
-The two ZIPs contain disjoint paths. `prepare_inputs.py` validates selection,
+`prepare_inputs.py` validates selection,
 duplicate records and split membership and checks the paths it exports. It writes
 machine-specific CSVs under `work/prepared/`; regenerate these after moving the
 inputs. Follow the commands in the main README. For parallel CPU evaluation set
@@ -34,18 +24,25 @@ inputs. Follow the commands in the main README. For parallel CPU evaluation set
 
 ## Provenance and scope
 
-The reproduction boundary is the processed, screened structure library, not
-a new query against changing database snapshots. Sources: [RCSB PDB](https://www.rcsb.org/)
+The test archive supports rescoring the frozen benchmark, not retraining from
+raw database snapshots. Sources: [RCSB PDB](https://www.rcsb.org/)
 and [PLINDER](https://www.plinder.sh/). Cite the original structures and databases;
 their terms are independent of the MIEN code. The screening ledger contains
 source identifiers and the recorded first rejection reason for each of 13,106
-events. Only 10,720 screened events have coordinates in the two assets.
+events. Of these, 10,720 passed screening. Only the 780 test events have
+coordinates in the test archive.
 Selection checks included resolution (at most 3.5 Å), core quality status,
 mapping and connectivity, contact counts, linkage encoding and geometry.
 Pocket deduplication removed 2,919 events. The frozen split lists the remaining
 7,801 events. Eligibility for the ranking loss is applied after pose generation.
 Always use the split manifest, not the ZIP filename, to select events.
 
+Processed training and validation structures are not included. To use
+`--all-events`, independently prepare the screened structures, including
+duplicates, using the entry and assembly IDs, chain assignments and source
+identifiers in `data/model_manifests/`. Match the relative paths in `screened.csv`
+under `--inputs` and use the test files as format examples. This utility does
+not download or reconstruct assemblies from the original databases.
 Each processed event has complex, receptor and glycan PDB files and chain metadata.
 For PLINDER events the local structure and the additional full receptor refer to
 the same event. The latter is used for full-chain or clearance checks where

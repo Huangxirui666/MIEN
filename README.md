@@ -174,12 +174,15 @@ intermediate files.
 
 ### Dataset preparation and archived coordinates
 
-The two separate ZIP assets and their checksums are described in
-[workflows/README.md](workflows/README.md). Only `MIEN-test.zip` is needed
-to rerun the frozen models on the published pools. After unpacking it:
+`MIEN-1.0.0.zip` contains the code, checkpoints and manifests. The only
+additional download for rescoring is `MIEN-test.zip`. From the extracted
+`MIEN/` directory, place that ZIP in `work/assets/` and run:
 
 ```bash
-python workflows/prepare_inputs.py --test-only
+mkdir -p work/inputs
+sha256sum -c workflows/test.sha256
+unzip -q work/assets/MIEN-test.zip -d work/inputs
+python workflows/prepare_inputs.py
 mien-evaluate-pools --prepared-csv work/prepared/test_events.csv \
   --docking-root work/inputs/docking --out-dir work/rescored \
   --ckpt seed42=checkpoints/seed42.ckpt --ckpt seed43=checkpoints/seed43.ckpt \
@@ -187,10 +190,15 @@ mien-evaluate-pools --prepared-csv work/prepared/test_events.csv \
 python workflows/reproduce_tables.py --predictions work/rescored/candidate_predictions.csv
 ```
 
-For training, unpack **both** assets, then use the fixed assignments:
+## Optional training with separately prepared inputs
+
+Processed training and validation structures are not distributed. The training
+commands below require a locally prepared structure library; the test archive
+alone cannot reproduce training. See [input requirements](workflows/README.md).
+For a complete local library, bind the paths to the frozen assignments:
 
 ```bash
-python workflows/prepare_inputs.py
+python workflows/prepare_inputs.py --all-events --inputs work/inputs
 ```
 
 Optional: reconstruct the split from the screened inputs using MMseqs2.
@@ -306,7 +314,7 @@ coordinates and number of successful searches may depend on the builds.
 
 ```bash
 mien-generate-docking-pools \
-  --prepared-csv work/prepared/prepared_events.csv \
+  --prepared-csv work/prepared/test_events.csv \
   --split test \
   --out-root work/docking \
   --engines vina vinacarb \
@@ -322,7 +330,7 @@ engines receive the same receptor, glycan, grid box, seed, and search limits.
 
 ```bash
 mien-evaluate-pools \
-  --prepared-csv work/prepared/prepared_events.csv \
+  --prepared-csv work/prepared/test_events.csv \
   --docking-root work/docking \
   --out-dir work/docking_evaluation \
   --ckpt seed42=checkpoints/seed42.ckpt \
