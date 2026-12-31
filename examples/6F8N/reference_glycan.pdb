@@ -1,0 +1,62 @@
+REMARK 950 GLYCOBIND_EVENT E1d150771256364178a9f
+REMARK 950 PROCESSED BY GLYCOBIND_NEXT STRUCTURE_PREP
+HETATM    1  C1  NAG C   1      -5.131 -18.880  64.753  1.00  0.00           C
+HETATM    2  C2  NAG C   1      -4.253 -18.399  65.907  1.00  0.00           C
+HETATM    3  C3  NAG C   1      -3.280 -17.348  65.478  1.00  0.00           C
+HETATM    4  C4  NAG C   1      -2.525 -17.662  64.207  1.00  0.00           C
+HETATM    5  C5  NAG C   1      -3.457 -18.183  63.106  1.00  0.00           C
+HETATM    6  C6  NAG C   1      -2.651 -18.667  61.932  1.00  0.00           C
+HETATM    7  C7  NAG C   1      -5.172 -18.294  68.313  1.00  0.00           C
+HETATM    8  C8  NAG C   1      -6.081 -17.603  69.330  1.00  0.00           C
+HETATM    9  N2  NAG C   1      -5.125 -17.775  66.953  1.00  0.00           N
+HETATM   10  O1  NAG C   1      -5.910 -19.940  65.115  1.00  0.00           O
+HETATM   11  O3  NAG C   1      -2.327 -17.097  66.556  1.00  0.00           O
+HETATM   12  O4  NAG C   1      -1.836 -16.614  63.637  1.00  0.00           O
+HETATM   13  O5  NAG C   1      -4.283 -19.300  63.596  1.00  0.00           O
+HETATM   14  O6  NAG C   1      -2.544 -20.066  61.973  1.00  0.00           O
+HETATM   15  O7  NAG C   1      -4.520 -19.241  68.614  1.00  0.00           O
+HETATM   16  C1  NAG C   2      -0.499 -16.477  63.864  1.00  0.00           C
+HETATM   17  C2  NAG C   2       0.117 -15.524  62.844  1.00  0.00           C
+HETATM   18  C3  NAG C   2       1.525 -15.162  63.167  1.00  0.00           C
+HETATM   19  C4  NAG C   2       1.736 -14.741  64.594  1.00  0.00           C
+HETATM   20  C5  NAG C   2       1.103 -15.727  65.589  1.00  0.00           C
+HETATM   21  C6  NAG C   2       1.119 -15.172  66.987  1.00  0.00           C
+HETATM   22  C7  NAG C   2      -0.732 -15.723  60.434  1.00  0.00           C
+HETATM   23  C8  NAG C   2      -0.743 -16.470  59.096  1.00  0.00           C
+HETATM   24  N2  NAG C   2       0.088 -16.225  61.526  1.00  0.00           N
+HETATM   25  O3  NAG C   2       1.970 -14.097  62.276  1.00  0.00           O
+HETATM   26  O4  NAG C   2       3.146 -14.620  64.849  1.00  0.00           O
+HETATM   27  O5  NAG C   2      -0.307 -16.002  65.271  1.00  0.00           O
+HETATM   28  O6  NAG C   2       0.813 -16.252  67.854  1.00  0.00           O
+HETATM   29  O7  NAG C   2      -1.377 -14.736  60.591  1.00  0.00           O
+TER      30      NAG C   2
+CONECT    1    2   10   13
+CONECT    2    1    3    9
+CONECT    3    2    4   11
+CONECT    4    3    5   12
+CONECT    5    4    6   13
+CONECT    6    5   14
+CONECT    7    8    9   15
+CONECT    8    7
+CONECT    9    2    7
+CONECT   10    1
+CONECT   11    3
+CONECT   12    4   16
+CONECT   13    1    5
+CONECT   14    6
+CONECT   15    7
+CONECT   16   12   17   27
+CONECT   17   16   18   24
+CONECT   18   17   19   25
+CONECT   19   18   20   26
+CONECT   20   19   21   27
+CONECT   21   20   28
+CONECT   22   23   24   29
+CONECT   23   22
+CONECT   24   17   22
+CONECT   25   18
+CONECT   26   19
+CONECT   27   16   20
+CONECT   28   21
+CONECT   29   22
+END

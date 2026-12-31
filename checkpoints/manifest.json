@@ -1,0 +1,57 @@
+{
+  "model": "Multiscale Interface Equivariant Network (MIEN)",
+  "release_version": "1.0.0",
+  "architecture": {
+    "objective": "rank",
+    "n_protein_feats": 17,
+    "n_ligand_feats": 40,
+    "edge_dim": 33,
+    "hidden_dim": 128,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "hierarchical": true,
+    "use_edge_attention": false,
+    "use_coord_update": true,
+    "use_torsion_features": true,
+    "use_contact_geometry": true,
+    "pocket_layers": 2,
+    "directional_pocket": true
+  },
+  "ensemble_rule": "unweighted arithmetic mean of candidate-level raw scores",
+  "tie_breaking": "SHA-256 order of event_id and candidate_id within score ties (absolute difference <= 1e-12)",
+  "checkpoints": [
+    {
+      "seed": 42,
+      "checkpoint": "seed42.ckpt",
+      "sha256": "3cce5bb51f2ce1a411508d61b2e4979be03119b8054494ececce0ae404ba46b7",
+      "bytes": 3286184,
+      "best_epoch": 19,
+      "best_selection_score": 0.8947061147145559,
+      "state_dict_tensors": 133,
+      "history": "seed42_history.csv",
+      "history_sha256": "cf948442a89d37d26b043394ac8fe946b371ab11a4792c98ae55bb834278b7b8"
+    },
+    {
+      "seed": 43,
+      "checkpoint": "seed43.ckpt",
+      "sha256": "2ac89fe830137e4c3a584e055a67df056d76761062ae16016601c2a0f900658a",
+      "bytes": 3286184,
+      "best_epoch": 14,
+      "best_selection_score": 0.8966673201611225,
+      "state_dict_tensors": 133,
+      "history": "seed43_history.csv",
+      "history_sha256": "6a8eb464419b7531e9e8c93188fa037689d101c2d155f25b946033dddb732ec6"
+    },
+    {
+      "seed": 44,
+      "checkpoint": "seed44.ckpt",
+      "sha256": "61dbdd770906c68ddfd91e03f7bf368d9642640ea49b8267290a8d9efdc2e0e0",
+      "bytes": 3286184,
+      "best_epoch": 23,
+      "best_selection_score": 0.9024807086121288,
+      "state_dict_tensors": 133,
+      "history": "seed44_history.csv",
+      "history_sha256": "0ce132b3f71241b7711a9c5cf070dbf7d40a3b0ad80353fdebcba54c5737e33c"
+    }
+  ]
+}

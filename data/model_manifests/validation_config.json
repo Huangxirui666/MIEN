@@ -1,0 +1,22 @@
+{
+  "events_total": 780,
+  "events_usable": 777,
+  "events_skipped": 3,
+  "events_used_for_validation": 775,
+  "candidates": 15003,
+  "repaired": 14133,
+  "rejected": 1835,
+  "low_carve": 5879,
+  "high_carve": 2492,
+  "min_candidates": 1,
+  "max_candidates": 24,
+  "protocol": {
+    "seed": 42,
+    "relax_all": true,
+    "hard_vdw_floor": 0.75,
+    "preferred_vdw_floor": 0.82,
+    "graph_neighborhood": "expanded",
+    "reference_in_ranking_pool": false,
+    "stratified_validation": true
+  }
+}

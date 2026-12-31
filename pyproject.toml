@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mien"
+version = "1.0.0"
+description = "Multiscale Interface Equivariant Network for fixed-pocket glycan pose ranking"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23,<2.0",
+  "scipy>=1.9",
+  "pandas>=1.5",
+  "networkx>=2.8",
+  "rdkit>=2022.9",
+  "biopython>=1.78",
+  "gemmi>=0.5",
+  "tqdm>=4.64",
+  "PyYAML>=6.0",
+  "torch>=2.1,<2.5",
+  "torch-geometric>=2.4,<2.7",
+  "torch-scatter>=2.1",
+]
+
+[project.scripts]
+mien-prepare = "mien.prepare:main"
+mien-cache = "mien.cache:main"
+mien-augment-local-decoys = "mien.augmentation:main"
+mien-build-ranking-cache = "mien.ranking_cache:main"
+mien-train = "mien.training:main"
+mien-train-ensemble = "mien.ensemble_training:main"
+mien-rank = "mien.inference:main"
+mien-generate-docking-pools = "mien.docking:main"
+mien-evaluate-pools = "mien.pool_evaluation:main"
+mien-evaluate-predictions = "mien.evaluation:main_predictions"
+mien-evaluate-cache = "mien.evaluation:main_cache"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mien*"]
+

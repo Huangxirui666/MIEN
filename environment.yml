@@ -1,0 +1,8 @@
+name: mien
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  # Install matching PyTorch and scatter wheels as described in README.md.
+

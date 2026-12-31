@@ -1,0 +1,25 @@
+{
+  "events_total": 7021,
+  "events_usable": 7003,
+  "events_skipped": 18,
+  "events_used_for_training": 6196,
+  "by_split": {
+    "train": 6241,
+    "val": 780
+  },
+  "candidates": 124482,
+  "repaired": 116843,
+  "rejected": 18010,
+  "low_carve": 46281,
+  "high_carve": 23672,
+  "min_candidates": 1,
+  "max_candidates": 24,
+  "protocol": {
+    "seed": 42,
+    "relax_all": true,
+    "hard_vdw_floor": 0.75,
+    "preferred_vdw_floor": 0.82,
+    "graph_neighborhood": "expanded",
+    "reference_in_ranking_pool": false
+  }
+}
